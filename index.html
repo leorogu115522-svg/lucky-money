@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="UTF-8">
+	<title>幸運鈔票抽卡</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+			background: #050816;
+			color: #fff;
+			font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 100vh;
+			text-align: center;
+		}
+		.container {
+			max-width: 1000px;
+			padding: 16px;
+		}
+		img {
+			max-width: 100%;
+			height: auto;
+			border-radius: 12px;
+			box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+		}
+		.caption {
+			margin-top: 12px;
+			font-size: 14px;
+			opacity: 0.8;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<img id="lucky-image" src="" alt="幸運鈔票">
+		<div class="caption">每次掃描 QR Code 都會抽出一張隨機幸運鈔票</div>
+	</div>
+
+	<script>
+		// 使用你剛貼的三個 raw 圖片網址
+		const images = [
+			"https://raw.githubusercontent.com/leorogu115522-svg/Happy-New-Year/refs/heads/main/%E9%88%94%E7%A5%A8%EF%BC%88%E7%B6%A0%EF%BC%89_%E5%B7%A5%E4%BD%9C%E5%8D%80%E5%9F%9F%201.png", // 綠色鈔票
+			"https://raw.githubusercontent.com/leorogu115522-svg/Happy-New-Year/refs/heads/main/%E7%B2%89%E8%89%B2%E9%88%94%E7%A5%A8_%E5%B7%A5%E4%BD%9C%E5%8D%80%E5%9F%9F%201.png", // 粉色鈔票
+			"https://raw.githubusercontent.com/leorogu115522-svg/Happy-New-Year/refs/heads/main/%E9%88%94%E7%A5%A8%EF%BC%88%E8%97%8D%EF%BC%89_%E5%B7%A5%E4%BD%9C%E5%8D%80%E5%9F%9F%201.png"  // 藍色鈔票
+		];
+
+		const randomIndex = Math.floor(Math.random() * images.length);
+		document.getElementById("lucky-image").src = images[randomIndex];
+	</script>
+</body>
+</html>
